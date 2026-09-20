@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Результаты</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0f8f0; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center; }
+        h1 { color: #2e7d32; }
+        .score { font-size: 3em; color: #388e3c; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Ваш результат</h1>
+        <div class="score">{{ score }} / {{ total }}</div>
+        <p>Правильных ответов</p>
+        <a href="/quiz" style="color: #2e7d32;">Пройти ещё раз</a> |
+        <a href="/" style="color: #2e7d32;">На главную</a>
+    </div>
+</body>
+</html>

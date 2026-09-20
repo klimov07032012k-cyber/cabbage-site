@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ info.title }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0f8f0; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        h1 { color: #2e7d32; }
+        h2 { color: #388e3c; margin-top: 25px; }
+        .fact { background: #e8f5e9; padding: 10px; border-left: 5px solid #4caf50; margin: 10px 0; border-radius: 5px; }
+        .badge { display: inline-block; background: #2e7d32; color: white; padding: 5px 10px; border-radius: 5px; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🥬 {{ info.title }}</h1>
+
+        <h2>Что это?</h2>
+        <p>{{ info.description }}</p>
+
+        <h2>Сколько лет проживает?</h2>
+        <p>{{ info.lifespan }}</p>
+        <p><span class="badge">Двулетние</span> Белокочанная, Краснокочанная, Савойская, Брюссельская</p>
+        <p><span class="badge">Однолетние</span> Цветная, Брокколи, Пекинская, Китайская</p>
+
+        <h2>Интересные факты</h2>
+        {% for fact in info.facts %}
+            <div class="fact">💡 {{ fact }}</div>
+        {% endfor %}
+
+        <br>
+        <a href="/quiz" style="display: inline-block; background: #2e7d32; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px;">Пройти викторину →</a>
+    </div>
+</body>
+</html>

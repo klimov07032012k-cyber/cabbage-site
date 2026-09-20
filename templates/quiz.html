@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Викторина: Всё о капусте</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f8f0;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 600px;
+        }
+        h1 {
+            color: #2e7d32;
+            text-align: center;
+        }
+        .question {
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+        .question p {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        label {
+            display: block;
+            margin: 0.5rem 0;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        label:hover {
+            background-color: #e8f5e9;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+        button {
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #1b5e20;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        .correct { background-color: #c8e6c9; color: #2e7d32; }
+        .incorrect { background-color: #ffcdd2; color: #c62828; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🥬 Викторина про капусту</h1>
+        <form id="quizForm">
+            <!-- Вопрос 1 -->
+            <div class="question" data-correct="Краснокочанная">
+                <p>1. Какая капуста имеет фиолетовый или красный цвет?</p>
+                <label><input type="radio" name="q1" value="Белокочанная"> Белокочанная</label>
+                <label><input type="radio" name="q1" value="Краснокочанная"> Красно кочанная</label>
+                <label><input type="radio" name="q1" value="Савойская"> Савойская</label>
+                <label><input type="radio" name="q1" value="Пекинская"> Пекинская</label>
+            </div>
+
+            <!-- Вопрос 2 -->
+            <div class="question" data-correct="Савойская">
+                <p>2. Какой вид капусты похож на цветок и имеет гофрированные листья?</p>
+                <label><input type="radio" name="q2" value="Брокколи"> Брокколи</label>
+                <label><input type="radio" name="q2" value="Брюссельская"> Брюссельская</label>
+                <label><input type="radio" name="q2" value="Савойская"> Савойская</label>
+                <label><input type="radio" name="q2" value="Кольраби"> Кольраби</label>
+            </div>
+
+            <!-- Вопрос 3 -->
+            <div class="question" data-correct="Брюссельская">
+                <p>3. Какая капуста образует маленькие кочанчики на стебле?</p>
+                <label><input type="radio" name="q3" value="Цветная"> Цветная</label>
+                <label><input type="radio" name="q3" value="Брюссельская"> Брюссельская</label>
+                <label><input type="radio" name="q3" value="Китайская"> Китайская</label>
+                <label><input type="radio" name="q3" value="Краснокочанная"> Красно кочанная</label>
+            </div>
+
+            <!-- Вопрос 4 -->
+            <div class="question" data-correct="Кольраби">
+                <p>4. У какого вида капусты мы едим утолщенный стебель, похожий на репу?</p>
+                <label><input type="radio" name="q4" value="Кольраби"> Кольраби</label>
+                <label><input type="radio" name="q4" value="Брокколи"> Брокколи</label>
+                <label><input type="radio" name="q4" value="Пекинская"> Пекинская</label>
+                <label><input type="radio" name="q4" value="Белокочанная"> Белокочанная</label>
+            </div>
+
+            <!-- Вопрос 5 -->
+            <div class="question" data-correct="Пекинская">
+                <p>5. Какая капуста является ближайшим родственником репы и редиса?</p>
+                <label><input type="radio" name="q5" value="Морская капуста"> Морская капуста</label>
+                <label><input type="radio" name="q5" value="Пекинская"> Пекинская</label>
+                <label><input type="radio" name="q5" value="Цветная"> Цветная</label>
+                <label><input type="radio" name="q5" value="Савойская"> Савойская</label>
+            </div>
+
+            <button type="button" onclick="checkAnswers()">Проверить результат</button>
+        </form>
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        function checkAnswers() {
+            const questions = document.querySelectorAll('.question');
+            let score = 0;
+            let total = questions.length;
+
+            questions.forEach((q) => {
+                const selected = q.querySelector('input[type="radio"]:checked');
+                const correctAnswer = q.getAttribute('data-correct');
+
+                // Сброс стилей
+                q.style.borderLeft = "none";
+
+                if (selected && selected.value === correctAnswer) {
+                    score++;
+                    q.style.borderLeft = "5px solid #4caf50"; // Зеленая полоска для правильного
+                } else {
+                    q.style.borderLeft = "5px solid #f44336"; // Красная полоска для неправильного
+                }
+            });
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+
+            if (score === total) {
+                resultDiv.className = 'result correct';
+                resultDiv.innerHTML = `🎉 Поздравляем! Вы ответили правильно на все ${total} вопросов!`;
+            } else {
+                resultDiv.className = 'result incorrect';
+                resultDiv.innerHTML = `Вы ответили правильно на ${score} из ${total} вопросов. Попробуйте еще раз!`;
+            }
+        }
+    </script>
+</body>
+</html>
